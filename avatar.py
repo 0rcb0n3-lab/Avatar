@@ -12,13 +12,14 @@ img_green_mid_area = (25, 0, 671, 522)
 
 img_red_left = img_red.crop(img_red_left_area)
 img_red_mid = img_red.crop(img_red_mid_area)
+red_pic_blend = Image.blend(img_red_mid,img_red_left, 0.5)
+
 img_blue_right = img_blue.crop(img_blue_right_area)
 img_blue_mid = img_blue.crop(img_blue_mid_area)
+blue_pic_blend = Image.blend(img_blue_mid, img_blue_right, 0.5)
+
 img_green_mid = img_green.crop(img_green_mid_area)
 
-red_pic_blend = Image.blend(img_red_mid,img_red_left, 0.5)
-blue_pic_blend = Image.blend(img_blue_mid, img_blue_right, 0.5)
-red_blue_blend = Image.blend(red_pic_blend, blue_pic_blend, 0.5)
 rgb_sum_merged = Image.merge("RGB",(red_pic_blend, img_green_mid, blue_pic_blend))
 
 rgb_sum_merged.save("Monro_filtered.jpg")
